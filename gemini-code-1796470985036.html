@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>5. prosince — Mikuláš, Anděl &amp; Čert Are at Your Door!</title>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet">
+  <style>
+    :root {
+      --bg-night: #0b132b;
+      --bg-emerald: #132a2e;
+      --gold: #f4c44e;
+      --gold-deep: #d49b27;
+      --crimson: #c82333;
+      --crimson-dark: #8b1320;
+      --cream: #fff9ef;
+      --parchment: #f7ebd4;
+      --ink: #1e1b18;
+      --muted: #5c5349;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1c2e4a 0%, var(--bg-night) 65%, #070b19 100%);
+      color: var(--cream);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 14px 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Snow */
+    .snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      color: rgba(255, 255, 255, 0.78);
+      user-select: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Floating Top Audio Controls Bar (Mobile-First Touch Targets) */
+    .audio-bar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(11, 19, 43, 0.86);
+      border: 1px solid rgba(244, 196, 78, 0.35);
+      backdrop-filter: blur(12px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      max-width: calc(100vw - 24px);
+    }
+
+    .audio-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(244, 196, 78, 0.35);
+      background: rgba(244, 196, 78, 0.14);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .audio-toggle.active {
+      background: linear-gradient(135deg, rgba(244, 196, 78, 0.28), rgba(212, 155, 39, 0.22));
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .audio-toggle.muted {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #94a3b8;
+    }
+
+    .audio-toggle:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Stage Card */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 540px;
+      background: linear-gradient(165deg, rgba(26, 42, 68, 0.93), rgba(14, 24, 44, 0.97));
+      border: 1.5px solid rgba(244, 196, 78, 0.35);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(244, 196, 78, 0.08);
+      padding: 24px 20px 28px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(244, 196, 78, 0.14);
+      border: 1px solid rgba(244, 196, 78, 0.45);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1, h2 {
+      font-family: 'Fraunces', serif;
+      line-height: 1.2;
+      color: var(--cream);
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 10px; }
+    h2 { font-size: 1.42rem; margin-bottom: 10px; }
+
+    p.subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .scene { display: none; animation: fadeIn 0.45s ease forwards; }
+    .scene.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Door POV Scene */
+    .door-frame {
+      position: relative;
+      width: 224px;
+      height: 308px;
+      margin: 0 auto 20px;
+      background: #2b1810;
+      border: 8px solid #4a2c1d;
+      border-bottom: none;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.5), 0 0 35px rgba(244, 196, 78, 0.15);
+      perspective: 900px;
+    }
+
+    .door-light-spill {
+      position: absolute;
+      bottom: -8px;
+      left: -18px;
+      right: -18px;
+      height: 12px;
+      background: radial-gradient(ellipse at center, rgba(244,196,78,0.65) 0%, transparent 75%);
+    }
+
+    .door-leaf {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #6d3b24 0%, #4b2615 100%);
+      border-radius: 8px 8px 0 0;
+      position: relative;
+      transform-origin: left center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 24px;
+      cursor: pointer;
+    }
+
+    .door-leaf.swing-open {
+      transform: rotateY(-82deg);
+    }
+
+    .peephole {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff3b0, #b8860b 65%, #3a2600 100%);
+      border: 2px solid #f4c44e;
+      margin-bottom: 16px;
+    }
+
+    .wreath {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 12px solid #1f5e3b;
+      box-shadow: inset 0 0 8px #0d2e1c, 0 4px 10px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .wreath::after {
+      content: "🎀";
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.25rem;
+    }
+
+    .door-handle {
+      position: absolute;
+      right: 16px;
+      top: 52%;
+      width: 34px;
+      height: 10px;
+      background: linear-gradient(to bottom, #ffe082, #c8961e);
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.5);
+    }
+
+    .doorbell-pill {
+      position: absolute;
+      right: -54px;
+      top: 42%;
+      background: #1e293b;
+      border: 1.5px solid var(--gold);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      cursor: pointer;
+      z-index: 5;
+      animation: ringPulse 1.15s infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 rgba(244,196,78,0.5); }
+      25% { transform: scale(1.06) rotate(-4deg); }
+      50% { transform: scale(1.06) rotate(4deg); box-shadow: 0 0 0 10px rgba(244,196,78,0); }
+      75% { transform: scale(1.04) rotate(-3deg); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold) 0%, #e5a922 100%);
+      color: #1c1404;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      min-height: 48px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(244, 196, 78, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(244, 196, 78, 0.42); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: none;
+      font-size: 0.88rem;
+      padding: 11px 18px;
+      min-height: 44px;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); box-shadow: none; }
+
+    /* Visitors Stage */
+    .visitors-illustration {
+      background: radial-gradient(circle at center, #263f66 0%, #121e36 100%);
+      border: 1.5px solid rgba(244, 196, 78, 0.3);
+      border-radius: 20px;
+      padding: 12px 8px 4px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Character Speaking Animations */
+    .char-body {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .char-body.lean-forward-right {
+      transform: translate(6px, -4px) rotate(3.5deg) scale(1.045);
+    }
+    .char-body.lean-forward-left {
+      transform: translate(-6px, -4px) rotate(-3.5deg) scale(1.045);
+    }
+    .char-body.lean-forward-center {
+      transform: translateY(-5px) scale(1.045);
+    }
+
+    .chain-shake {
+      animation: chainRattle 0.14s ease-in-out 6;
+    }
+    @keyframes chainRattle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    .staff-glow {
+      animation: staffPulse 1.4s ease-in-out infinite alternate;
+    }
+    @keyframes staffPulse {
+      from { filter: drop-shadow(0 0 2px rgba(244, 196, 78, 0.4)); }
+      to { filter: drop-shadow(0 0 10px rgba(244, 196, 78, 0.95)); }
+    }
+
+    .speech-box {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: left;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+      position: relative;
+      border-left: 6px solid var(--gold-deep);
+      transition: border-color 0.3s ease;
+      min-height: 108px;
+    }
+    .speech-box.devil-turn { border-left-color: var(--crimson); }
+    .speech-box.nikolas-turn { border-left-color: var(--gold-deep); }
+    .speech-box.angel-turn { border-left-color: #38bdf8; }
+    .speech-box.both-turn { border-left-color: #d97706; }
+
+    .speech-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .speaker-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tag-nikolas { background: #fef3c7; color: #92400e; }
+    .tag-devil { background: #fee2e2; color: #991b1b; }
+    .tag-angel { background: #e0f2fe; color: #075985; }
+    .tag-both { background: #ffedd5; color: #9a3412; }
+
+    .dialogue-text {
+      font-size: 1rem;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+      transition: all 0.25s ease;
+    }
+    .dot.active { width: 20px; border-radius: 999px; background: var(--gold); }
+
+    /* Interactive Czech Básnička (Poem) Mini-Prompt */
+    .basnicka-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .basnicka-btn {
+      background: rgba(244, 196, 78, 0.13);
+      border: 1.5px solid rgba(244, 196, 78, 0.45);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.35;
+    }
+    .basnicka-btn:hover, .basnicka-btn:active {
+      background: rgba(244, 196, 78, 0.25);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* Gift Choice Grid */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 460px) {
+      .gift-grid { grid-template-columns: 1fr; }
+      .basnicka-choices { grid-template-columns: 1fr; }
+      .doorbell-pill { right: -14px; top: 10px; }
+    }
+
+    .gift-card {
+      background: rgba(255, 249, 239, 0.06);
+      border: 1.5px solid rgba(244, 196, 78, 0.3);
+      border-radius: 18px;
+      padding: 16px 14px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+    }
+    .gift-card:hover {
+      background: rgba(244, 196, 78, 0.14);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .gift-card.selected {
+      background: rgba(244, 196, 78, 0.22);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .gift-emoji { font-size: 2.2rem; margin-bottom: 6px; display: block; }
+    .gift-title { font-family: 'Fraunces', serif; font-size: 1.06rem; color: var(--gold); margin-bottom: 5px; }
+    .gift-desc { font-size: 0.84rem; color: #dbeafe; line-height: 1.4; }
+
+    .gift-handoff-banner {
+      background: rgba(244, 196, 78, 0.12);
+      border: 1px dashed rgba(244, 196, 78, 0.5);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      color: var(--cream);
+    }
+
+    /* Interactive Envelope */
+    .envelope-wrapper {
+      margin: 16px auto 20px;
+      width: 272px;
+      height: 174px;
+      position: relative;
+      cursor: pointer;
+      perspective: 800px;
+    }
+    .envelope-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #b91c1c, #7f1d1d);
+      border-radius: 14px;
+      position: relative;
+      box-shadow: 0 16px 34px rgba(0,0,0,0.5);
+      overflow: hidden;
+      border: 1.5px solid rgba(244, 196, 78, 0.5);
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 136px solid transparent;
+      border-right: 136px solid transparent;
+      border-top: 98px solid #dc2626;
+      transform-origin: top center;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
+      color: #422006;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      z-index: 4;
+      transition: opacity 0.3s ease;
+    }
+    .envelope-wrapper.open .wax-seal { opacity: 0; }
+
+    .envelope-label {
+      position: absolute;
+      bottom: 16px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Fraunces', serif;
+      color: var(--cream);
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Final Letter Card */
+    .letter-card {
+      background: var(--parchment);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px 20px;
+      text-align: left;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.45);
+      border: 2px solid var(--gold-deep);
+      margin-bottom: 18px;
+    }
+    .letter-header {
+      font-family: 'Fraunces', serif;
+      font-size: 1.28rem;
+      color: var(--crimson-dark);
+      margin-bottom: 12px;
+      border-bottom: 1px dashed rgba(139, 19, 32, 0.3);
+      padding-bottom: 8px;
+    }
+    .letter-body {
+      font-size: 0.97rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      margin-bottom: 16px;
+    }
+    .letter-signoff {
+      font-family: 'Fraunces', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--crimson-dark);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-container" id="snow"></div>
+
+  <!-- Audio Control Bar -->
+  <nav class="audio-bar" aria-label="Audio Controls">
+    <button class="audio-toggle active" id="musicToggleBtn" onclick="toggleMusic()">
+      <span id="musicIcon">🎵</span>
+      <span id="musicLabel">Music: ON</span>
+    </button>
+  </nav>
+
+  <main class="stage">
+    <!-- SCENE 1: DOORBELL POV -->
+    <section class="scene active" id="scene-door">
+      <span class="badge">5. prosince • Mikuláš Eve</span>
+      <h1>*DING-DONG!*</h1>
+      <p class="subtitle">
+        You hear heavy footsteps, the jingle of a golden staff, and chains rattling right outside your apartment door...
+      </p>
+
+      <div class="door-frame">
+        <div class="doorbell-pill" onclick="ringDoorbellOnly()" title="Tap to ring doorbell">🔔 Rattle-Rattle!</div>
+        <div class="door-leaf" id="doorLeaf" onclick="openDoor()">
+          <div class="peephole"></div>
+          <div class="wreath"></div>
+          <div class="door-handle"></div>
+        </div>
+        <div class="door-light-spill"></div>
+      </div>
+
+      <button class="btn" onclick="openDoor()">🚪 Open the Door</button>
+    </section>
+
+    <!-- SCENE 2: ANDĚL, MIKULÁŠ (MIDDLE) & ČERT CONVERSATION -->
+    <section class="scene" id="scene-convo">
+      <span class="badge">At Your Doorstep</span>
+
+      <div class="visitors-illustration">
+        <!-- Custom SVG Illustration: Anděl (Left), Mikuláš (Middle), Čert (Right) -->
+        <svg viewBox="0 0 420 195" width="100%" height="180" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+          <circle cx="88" cy="105" r="62" fill="rgba(125,211,252,0.14)"/>
+          <circle cx="210" cy="105" r="70" fill="rgba(244,196,78,0.16)"/>
+          <circle cx="332" cy="105" r="62" fill="rgba(200,35,51,0.16)"/>
+
+          <!-- ANDĚL (Left) -->
+          <g id="svg-andel" transform="translate(34, 24)">
+            <g class="char-body">
+              <path d="M22 86 Q-4 64 4 44 Q18 54 28 74 Z" fill="#e0f2fe" opacity="0.9"/>
+              <path d="M74 86 Q100 64 92 44 Q78 54 68 74 Z" fill="#e0f2fe" opacity="0.9"/>
+              <path d="M22 84 L74 84 L84 168 L12 168 Z" fill="#f8fafc"/>
+              <path d="M44 84 L52 84 L54 168 L42 168 Z" fill="#bae6fd"/>
+              <circle cx="48" cy="56" r="18" fill="#fde6d8"/>
+              <circle cx="42" cy="54" r="2" fill="#1e1b18"/>
+              <circle cx="54" cy="54" r="2" fill="#1e1b18"/>
+              <circle cx="38" cy="59" r="3" fill="#fda4af" opacity="0.7"/>
+              <circle cx="58" cy="59" r="3" fill="#fda4af" opacity="0.7"/>
+              <path d="M43 62 Q48 66 53 62" fill="none" stroke="#9d174d" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M30 52 Q31 32 48 33 Q65 32 66 52 Q61 42 48 42 Q35 42 30 52 Z" fill="#facc15"/>
+              <ellipse cx="48" cy="24" rx="16" ry="4.5" fill="none" stroke="#fde047" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- MIKULÁŠ (Middle) -->
+          <g id="svg-mikulas" transform="translate(148, 16)">
+            <g class="char-body">
+              <g class="staff-glow">
+                <line x1="12" y1="22" x2="12" y2="177" stroke="#f4c44e" stroke-width="5" stroke-linecap="round"/>
+                <path d="M12 22 C12 4, 30 4, 30 18 C30 27, 20 28, 20 21" fill="none" stroke="#f4c44e" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <path d="M28 85 L98 85 L110 177 L16 177 Z" fill="#b91c1c"/>
+              <path d="M56 85 L70 85 L73 177 L53 177 Z" fill="#f4c44e"/>
+              <circle cx="63" cy="56" r="21" fill="#fde6d8"/>
+              <circle cx="56" cy="53" r="2.3" fill="#1e1b18"/>
+              <circle cx="70" cy="53" r="2.3" fill="#1e1b18"/>
+              <circle cx="51" cy="59" r="3.5" fill="#fca5a5" opacity="0.7"/>
+              <circle cx="75" cy="59" r="3.5" fill="#fca5a5" opacity="0.7"/>
+              <path d="M42 58 Q63 115 84 58 Q75 68 63 66 Q51 68 42 58 Z" fill="#ffffff"/>
+              <path d="M41 42 L63 8 L85 42 Z" fill="#dc2626" stroke="#f4c44e" stroke-width="2.5"/>
+              <line x1="63" y1="14" x2="63" y2="38" stroke="#f4c44e" stroke-width="3"/>
+              <line x1="54" y1="26" x2="72" y2="26" stroke="#f4c44e" stroke-width="3"/>
+              <rect x="74" y="102" width="34" height="42" rx="4" fill="#451a03" stroke="#f4c44e" stroke-width="2"/>
+              <line x1="81" y1="114" x2="101" y2="114" stroke="#f4c44e" stroke-width="1.5"/>
+              <line x1="81" y1="122" x2="98" y2="122" stroke="#f4c44e" stroke-width="1.5"/>
+            </g>
+          </g>
+
+          <!-- ČERT / DEVIL (Right) -->
+          <g id="svg-cert" transform="translate(274, 22)">
+            <g class="char-body">
+              <path d="M44 36 Q32 14 48 16 Q52 26 53 35 Z" fill="#1e1b18"/>
+              <path d="M82 36 Q94 14 78 16 Q74 26 73 35 Z" fill="#1e1b18"/>
+              <circle cx="63" cy="44" r="22" fill="#292524"/>
+              <circle cx="63" cy="54" r="20" fill="#fca5a5"/>
+              <path d="M51 47 L59 50" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M75 47 L67 50" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="56" cy="53" r="2.3" fill="#1e1b18"/>
+              <circle cx="70" cy="53" r="2.3" fill="#1e1b18"/>
+              <path d="M55 63 Q64 70 73 61" fill="none" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 82 L100 82 L112 172 L14 172 Z" fill="#292524"/>
+              <path d="M36 82 L90 82 L84 115 L42 115 Z" fill="#7f1d1d"/>
+              <g id="svg-chains">
+                <path d="M24 118 Q63 142 102 118" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6 4"/>
+                <path d="M28 130 Q63 152 98 130" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 4"/>
+              </g>
+              <text x="98" y="65" font-size="18">🔥</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="step-dots" id="stepDots"></div>
+
+      <div class="speech-box nikolas-turn" id="speechBox">
+        <div class="speech-header">
+          <span class="speaker-tag tag-nikolas" id="speakerTag">Mikuláš</span>
+        </div>
+        <div class="dialogue-text" id="dialogueText"></div>
+      </div>
+
+      <!-- Optional Interactive Czech Básnička Step -->
+      <div class="basnicka-choices" id="basnickaChoices" style="display:none;">
+        <button class="basnicka-btn" onclick="chooseBasnicka('poem')">
+          📜 Recite a Classic Czech Básnička<br><small style="color:#fde68a;">"Mikuláš ztratil plášť..."</small>
+        </button>
+        <button class="basnicka-btn" onclick="chooseBasnicka('smile')">
+          😇 Smile Sweetly &amp; Plead Cute<br><small style="color:#fde68a;">"My gf said I'm exempt!"</small>
+        </button>
+      </div>
+
+      <button class="btn" id="nextConvoBtn" onclick="advanceDialogue()">Next →</button>
+    </section>
+
+    <!-- SCENE 3: INTERACTIVE GIFT CHOICE -->
+    <section class="scene" id="scene-gift">
+      <span class="badge">Your Official Verdict</span>
+      <h2>Pick Your Mikuláš Treat</h2>
+      <p class="subtitle">
+        Since you're mostly good (with one notable exception), Mikuláš, Anděl &amp; Čert let you choose what goes in your basket:
+      </p>
+
+      <div class="gift-grid">
+        <div class="gift-card" id="gift-sweet" onclick="selectGift('sweet')">
+          <span class="gift-emoji">🍪🍊🍫</span>
+          <div class="gift-title">Anděl's Good-Girl Basket</div>
+          <div class="gift-desc">Perník, chocolates &amp; mandarins.</div>
+        </div>
+
+        <div class="gift-card" id="gift-naughty" onclick="selectGift('naughty')">
+          <span class="gift-emoji">🪨🥔🔥</span>
+          <div class="gift-title">Čert's "Naughty" Sack</div>
+          <div class="gift-desc">Uhlí &amp; brambora for your bedtime reputation.</div>
+        </div>
+      </div>
+
+      <div class="speech-box" id="giftReactionBox" style="display:none;">
+        <div class="speech-header">
+          <span class="speaker-tag" id="giftSpeakerTag">Anděl</span>
+        </div>
+        <div class="dialogue-text" id="giftReactionText"></div>
+      </div>
+
+      <button class="btn" id="afterGiftBtn" style="display:none;" onclick="goToHandoff()">Receive Your Gift →</button>
+    </section>
+
+    <!-- SCENE 3B: ALL THREE PRESENT — GIFT HANDOFF & GOODBYE -->
+    <section class="scene" id="scene-handoff">
+      <span class="badge">Anděl, Mikuláš &amp; Čert Together</span>
+
+      <div class="visitors-illustration">
+        <svg viewBox="0 0 420 195" width="100%" height="180" xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)">
+          <defs>
+            <radialGradient id="giftFrontGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(11, 19, 43, 0.88)"/>
+              <stop offset="65%" stop-color="rgba(244, 196, 78, 0.35)"/>
+              <stop offset="100%" stop-color="rgba(244, 196, 78, 0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="88" cy="105" r="62" fill="rgba(125,211,252,0.14)"/>
+          <circle cx="210" cy="105" r="70" fill="rgba(244,196,78,0.16)"/>
+          <circle cx="332" cy="105" r="62" fill="rgba(200,35,51,0.16)"/>
+
+          <!-- ANDĚL (Left) -->
+          <g id="svg-andel-handoff" transform="translate(34, 24)">
+            <g class="char-body">
+              <path d="M22 86 Q-4 64 4 44 Q18 54 28 74 Z" fill="#e0f2fe" opacity="0.9"/>
+              <path d="M74 86 Q100 64 92 44 Q78 54 68 74 Z" fill="#e0f2fe" opacity="0.9"/>
+              <path d="M22 84 L74 84 L84 168 L12 168 Z" fill="#f8fafc"/>
+              <path d="M44 84 L52 84 L54 168 L42 168 Z" fill="#bae6fd"/>
+              <circle cx="48" cy="56" r="18" fill="#fde6d8"/>
+              <circle cx="42" cy="54" r="2" fill="#1e1b18"/>
+              <circle cx="54" cy="54" r="2" fill="#1e1b18"/>
+              <circle cx="38" cy="59" r="3" fill="#fda4af" opacity="0.7"/>
+              <circle cx="58" cy="59" r="3" fill="#fda4af" opacity="0.7"/>
+              <path d="M43 62 Q48 66 53 62" fill="none" stroke="#9d174d" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M30 52 Q31 32 48 33 Q65 32 66 52 Q61 42 48 42 Q35 42 30 52 Z" fill="#facc15"/>
+              <ellipse cx="48" cy="24" rx="16" ry="4.5" fill="none" stroke="#fde047" stroke-width="2.5"/>
+            </g>
+          </g>
+
+          <!-- MIKULÁŠ (Middle) -->
+          <g id="svg-mikulas-handoff" transform="translate(148, 16)">
+            <g class="char-body">
+              <line x1="12" y1="22" x2="12" y2="177" stroke="#f4c44e" stroke-width="5" stroke-linecap="round"/>
+              <path d="M12 22 C12 4, 30 4, 30 18 C30 27, 20 28, 20 21" fill="none" stroke="#f4c44e" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M28 85 L98 85 L110 177 L16 177 Z" fill="#b91c1c"/>
+              <path d="M56 85 L70 85 L73 177 L53 177 Z" fill="#f4c44e"/>
+              <circle cx="63" cy="56" r="21" fill="#fde6d8"/>
+              <circle cx="56" cy="53" r="2.3" fill="#1e1b18"/>
+              <circle cx="70" cy="53" r="2.3" fill="#1e1b18"/>
+              <path d="M56 62 Q63 67 70 62" fill="none" stroke="#991b1b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M42 58 Q63 115 84 58 Q75 68 63 66 Q51 68 42 58 Z" fill="#ffffff"/>
+              <path d="M41 42 L63 8 L85 42 Z" fill="#dc2626" stroke="#f4c44e" stroke-width="2.5"/>
+              <line x1="63" y1="14" x2="63" y2="38" stroke="#f4c44e" stroke-width="3"/>
+              <line x1="54" y1="26" x2="72" y2="26" stroke="#f4c44e" stroke-width="3"/>
+            </g>
+          </g>
+
+          <!-- ČERT (Right) -->
+          <g id="svg-cert-handoff" transform="translate(274, 22)">
+            <g class="char-body">
+              <path d="M44 36 Q32 14 48 16 Q52 26 53 35 Z" fill="#1e1b18"/>
+              <path d="M82 36 Q94 14 78 16 Q74 26 73 35 Z" fill="#1e1b18"/>
+              <circle cx="63" cy="44" r="22" fill="#292524"/>
+              <circle cx="63" cy="54" r="20" fill="#fca5a5"/>
+              <circle cx="56" cy="53" r="2.3" fill="#1e1b18"/>
+              <circle cx="70" cy="53" r="2.3" fill="#1e1b18"/>
+              <path d="M55 62 Q64 69 73 61" fill="none" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M26 82 L100 82 L112 172 L14 172 Z" fill="#292524"/>
+              <path d="M36 82 L90 82 L84 115 L42 115 Z" fill="#7f1d1d"/>
+              <path d="M24 118 Q63 142 102 118" fill="none" stroke="#cbd5e1" stroke-width="4" stroke-dasharray="6 4"/>
+            </g>
+          </g>
+
+          <!-- CENTER GIFT IN FRONT OF CHARACTERS -->
+          <circle cx="210" cy="144" r="42" fill="url(#giftFrontGlow)"/>
+          <text x="210" y="156" text-anchor="middle" font-size="36" id="handoffGiftIcon">🎁</text>
+        </svg>
+      </div>
+
+      <div class="gift-handoff-banner" id="handoffSummary"></div>
+
+      <div class="step-dots" id="handoffDots"></div>
+
+      <div class="speech-box both-turn" id="handoffBox">
+        <div class="speech-header">
+          <span class="speaker-tag tag-both" id="handoffSpeaker">Anděl, Mikuláš &amp; Čert</span>
+        </div>
+        <div class="dialogue-text" id="handoffText"></div>
+      </div>
+
+      <button class="btn" id="nextHandoffBtn" onclick="advanceHandoff()">Next →</button>
+    </section>
+
+    <!-- SCENE 4: ČERT HANDS OVER THE ENVELOPE -->
+    <section class="scene" id="scene-envelope">
+      <span class="badge">Wait—Before They Leave!</span>
+      <h2>Čert Stops on the Stairs...</h2>
+
+      <div class="speech-box devil-turn">
+        <div class="speech-header">
+          <span class="speaker-tag tag-devil">Čert</span>
+        </div>
+        <div class="dialogue-text" id="envelopeDialogueText">
+          "Oh! Almost forgot—I have something for you. It's from your gf."
+        </div>
+      </div>
+
+      <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+          <div class="envelope-label">Tap to open your card</div>
+        </div>
+      </div>
+
+      <button class="btn" onclick="openEnvelope()">💌 Open the Envelope</button>
+    </section>
+
+    <!-- SCENE 5: INSIDE THE CARD -->
+    <section class="scene" id="scene-card">
+      <span class="badge">Veselého Mikuláše! ✨</span>
+
+      <div class="letter-card">
+        <div class="letter-header">To the love of my life,</div>
+        <div class="letter-body">I couldn't let December 5th pass without sending Mikuláš and Čert to check on you, especially since it's one of your favorite childhood memories.
+
+I told them to go easy on you, because you're the sweetest part of my life (even if Čert is right about what happens when we're finally in the same bed hehe).
+
+I miss you so much. save some chocolates for me until I get hold of you again hehe. I hope you enjoyed this lil surprise 💕
+I love you so much my darling. Hope you had a great day today.</div>
+        <div class="letter-signoff">— Always yours 💕</div>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn btn-secondary" onclick="restartCard()">🔄 Replay from Doorbell</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. FALLING SNOW GENERATOR
+    // =========================================================================
+    const snowContainer = document.getElementById('snow');
+    for (let i = 0; i < 28; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.textContent = ['❄', '❅', '•'][i % 3];
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.fontSize = (10 + Math.random() * 12) + 'px';
+      flake.style.animationDuration = (6 + Math.random() * 8) + 's';
+      flake.style.animationDelay = (-Math.random() * 10) + 's';
+      snowContainer.appendChild(flake);
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO API: CZECH MIKULÁŠ MUSIC BOX & SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+    let musicEnabled = true;
+    let musicLoopTimer = null;
+    let isMusicPlaying = false;
+    let melodyIndex = 0;
+    let currentTrackMode = 'carols'; // 'carols' | 'romantic'
+
+    const NOTE = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+      A4: 440.00, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25,
+      F5: 698.46, G5: 783.99, R: 0
+    };
+
+    const czechCarols = [
+      { f: NOTE.C4, d: 0.32 }, { f: NOTE.E4, d: 0.32 }, { f: NOTE.G4, d: 0.32 },
+      { f: NOTE.E4, d: 0.32 }, { f: NOTE.C4, d: 0.32 }, { f: NOTE.E4, d: 0.32 },
+      { f: NOTE.G4, d: 0.64 }, { f: NOTE.G4, d: 0.32 },
+      { f: NOTE.A4, d: 0.32 }, { f: NOTE.G4, d: 0.32 }, { f: NOTE.F4, d: 0.32 },
+      { f: NOTE.E4, d: 0.32 }, { f: NOTE.D4, d: 0.32 }, { f: NOTE.E4, d: 0.32 },
+      { f: NOTE.C4, d: 0.64 }, { f: NOTE.R,  d: 0.32 },
+
+      { f: NOTE.G4, d: 0.32 }, { f: NOTE.E4, d: 0.32 }, { f: NOTE.F4, d: 0.32 },
+      { f: NOTE.D4, d: 0.32 }, { f: NOTE.E4, d: 0.32 }, { f: NOTE.C4, d: 0.32 },
+      { f: NOTE.D4, d: 0.64 }, { f: NOTE.G4, d: 0.32 },
+      { f: NOTE.G4, d: 0.32 }, { f: NOTE.E4, d: 0.32 }, { f: NOTE.F4, d: 0.32 },
+      { f: NOTE.D4, d: 0.32 }, { f: NOTE.E4, d: 0.32 }, { f: NOTE.D4, d: 0.32 },
+      { f: NOTE.C4, d: 0.72 }, { f: NOTE.R,  d: 0.45 },
+
+      { f: NOTE.C5, d: 0.35 }, { f: NOTE.B4, d: 0.25 }, { f: NOTE.A4, d: 0.35 },
+      { f: NOTE.G4, d: 0.45 }, { f: NOTE.E4, d: 0.35 },
+      { f: NOTE.F4, d: 0.35 }, { f: NOTE.G4, d: 0.35 }, { f: NOTE.A4, d: 0.35 },
+      { f: NOTE.G4, d: 0.65 }, { f: NOTE.R,  d: 0.25 },
+      { f: NOTE.C5, d: 0.35 }, { f: NOTE.B4, d: 0.25 }, { f: NOTE.A4, d: 0.35 },
+      { f: NOTE.G4, d: 0.45 }, { f: NOTE.E4, d: 0.35 },
+      { f: NOTE.F4, d: 0.35 }, { f: NOTE.E4, d: 0.35 }, { f: NOTE.D4, d: 0.35 },
+      { f: NOTE.C4, d: 0.75 }, { f: NOTE.R,  d: 0.55 }
+    ];
+
+    const laskoBozeLasko = [
+      { f: NOTE.F4, d: 0.48 }, { f: NOTE.A4, d: 0.48 }, { f: NOTE.C5, d: 0.72 },
+      { f: NOTE.D5, d: 0.48 }, { f: NOTE.C5, d: 0.48 }, { f: NOTE.A4, d: 0.85 },
+      { f: NOTE.R,  d: 0.22 },
+      { f: NOTE.Bb4, d: 0.48 }, { f: NOTE.D5, d: 0.48 }, { f: NOTE.C5, d: 0.68 },
+      { f: NOTE.Bb4, d: 0.48 }, { f: NOTE.A4, d: 0.48 }, { f: NOTE.G4, d: 0.88 },
+      { f: NOTE.R,   d: 0.26 },
+      { f: NOTE.A4, d: 0.46 }, { f: NOTE.C5, d: 0.46 }, { f: NOTE.F5, d: 0.74 },
+      { f: NOTE.E5, d: 0.46 }, { f: NOTE.D5, d: 0.46 }, { f: NOTE.C5, d: 0.86 },
+      { f: NOTE.R,  d: 0.22 },
+      { f: NOTE.D5, d: 0.48 }, { f: NOTE.Bb4, d: 0.48 }, { f: NOTE.C5, d: 0.68 },
+      { f: NOTE.A4, d: 0.48 }, { f: NOTE.G4, d: 0.52 }, { f: NOTE.F4, d: 1.05 },
+      { f: NOTE.R,  d: 0.45 },
+
+      { f: NOTE.C5, d: 0.48 }, { f: NOTE.D5, d: 0.48 }, { f: NOTE.E5, d: 0.70 },
+      { f: NOTE.F5, d: 0.52 }, { f: NOTE.D5, d: 0.48 }, { f: NOTE.C5, d: 0.86 },
+      { f: NOTE.R,  d: 0.22 },
+      { f: NOTE.Bb4, d: 0.48 }, { f: NOTE.A4, d: 0.48 }, { f: NOTE.G4, d: 0.68 },
+      { f: NOTE.A4, d: 0.48 }, { f: NOTE.G4, d: 0.52 }, { f: NOTE.F4, d: 1.15 },
+      { f: NOTE.R,  d: 0.65 }
+    ];
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playCelestaNote(freq, duration) {
+      if (!audioCtx || !musicEnabled || freq === 0) return;
+      const now = audioCtx.currentTime;
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const peakGain = 0.042;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.45);
+
+      const overtoneGain = audioCtx.createGain();
+      overtoneGain.gain.setValueAtTime(0.18, now);
+
+      osc1.connect(gain);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + duration * 1.5);
+      osc2.stop(now + duration * 1.5);
+    }
+
+    function startCzechBackgroundMusic() {
+      initAudio();
+      if (!musicEnabled || isMusicPlaying) return;
+      isMusicPlaying = true;
+
+      function scheduleNextNote() {
+        if (!musicEnabled || !isMusicPlaying) {
+          isMusicPlaying = false;
+          return;
+        }
+        const activeMelody = currentTrackMode === 'romantic' ? laskoBozeLasko : czechCarols;
+        const item = activeMelody[melodyIndex % activeMelody.length];
+        playCelestaNote(item.f, item.d);
+        melodyIndex++;
+        musicLoopTimer = setTimeout(scheduleNextNote, item.d * 1000);
+      }
+      scheduleNextNote();
+    }
+
+    function stopCzechBackgroundMusic() {
+      isMusicPlaying = false;
+      if (musicLoopTimer) {
+        clearTimeout(musicLoopTimer);
+        musicLoopTimer = null;
+      }
+    }
+
+    function switchBackgroundTrack(mode) {
+      currentTrackMode = mode;
+      melodyIndex = 0;
+      if (musicEnabled) {
+        stopCzechBackgroundMusic();
+        startCzechBackgroundMusic();
+      }
+    }
+
+    function playDoorbellSFX() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+      const now = audioCtx.currentTime;
+
+      const tones = [
+        { freq: 659.25, start: 0, dur: 0.45 },
+        { freq: 523.25, start: 0.36, dur: 0.75 }
+      ];
+
+      tones.forEach(t => {
+        const osc = audioCtx.createOscillator();
+        const overtone = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const subGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        overtone.type = 'triangle';
+        osc.frequency.setValueAtTime(t.freq, now + t.start);
+        overtone.frequency.setValueAtTime(t.freq * 2, now + t.start);
+
+        subGain.gain.setValueAtTime(0.2, now + t.start);
+
+        gain.gain.setValueAtTime(0.0001, now + t.start);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + t.start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + t.start + t.dur);
+
+        osc.connect(gain);
+        overtone.connect(subGain);
+        subGain.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now + t.start);
+        overtone.start(now + t.start);
+        osc.stop(now + t.start + t.dur + 0.05);
+        overtone.stop(now + t.start + t.dur + 0.05);
+      });
+    }
+
+    function playDoorOpenSFX() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(135, now);
+      osc.frequency.linearRampToValueAtTime(195, now + 0.25);
+      osc.frequency.linearRampToValueAtTime(155, now + 0.52);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(320, now);
+      filter.Q.setValueAtTime(6, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.1);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.58);
+    }
+
+    function playChainRattleSFX() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+
+      const chainsEl = document.getElementById('svg-chains');
+      if (chainsEl) {
+        chainsEl.classList.remove('chain-shake');
+        void chainsEl.offsetWidth;
+        chainsEl.classList.add('chain-shake');
+      }
+
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < 6; i++) {
+        const offset = i * 0.075;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(1400 + Math.random() * 1200, now + offset);
+        osc.frequency.exponentialRampToValueAtTime(600, now + offset + 0.06);
+
+        gain.gain.setValueAtTime(0.0001, now + offset);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + offset + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.065);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(now + offset);
+        osc.stop(now + offset + 0.07);
+      }
+    }
+
+    function playSparkleChimeSFX() {
+      initAudio();
+      if (!audioCtx || !musicEnabled) return;
+      const now = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+
+      notes.forEach((freq, idx) => {
+        const start = now + idx * 0.07;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.08, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.45);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(start);
+        osc.stop(start + 0.48);
+      });
+    }
+
+    function toggleMusic() {
+      initAudio();
+      musicEnabled = !musicEnabled;
+      const btn = document.getElementById('musicToggleBtn');
+      const icon = document.getElementById('musicIcon');
+      const label = document.getElementById('musicLabel');
+
+      if (musicEnabled) {
+        btn.classList.remove('muted');
+        btn.classList.add('active');
+        icon.textContent = '🎵';
+        label.textContent = 'Music: ON';
+        startCzechBackgroundMusic();
+      } else {
+        btn.classList.remove('active');
+        btn.classList.add('muted');
+        icon.textContent = '🔇';
+        label.textContent = 'Music: OFF';
+        stopCzechBackgroundMusic();
+      }
+    }
+
+    // =========================================================================
+    // 3. CHARACTER ANIMATION STATE & DIALOGUE SCRIPT
+    // =========================================================================
+    function setCharacterSpeakingState(speakerType) {
+      const angelIds = ['svg-andel', 'svg-andel-handoff'];
+      const mikulasIds = ['svg-mikulas', 'svg-mikulas-handoff'];
+      const certIds = ['svg-cert', 'svg-cert-handoff'];
+
+      angelIds.forEach(id => {
+        const body = document.querySelector(`#${id} .char-body`);
+        if (body) body.classList.remove('lean-forward-right');
+      });
+      mikulasIds.forEach(id => {
+        const body = document.querySelector(`#${id} .char-body`);
+        if (body) body.classList.remove('lean-forward-center');
+      });
+      certIds.forEach(id => {
+        const body = document.querySelector(`#${id} .char-body`);
+        if (body) body.classList.remove('lean-forward-left');
+      });
+
+      if (speakerType === 'angel') {
+        angelIds.forEach(id => {
+          const body = document.querySelector(`#${id} .char-body`);
+          if (body) body.classList.add('lean-forward-right');
+        });
+      } else if (speakerType === 'nikolas') {
+        mikulasIds.forEach(id => {
+          const body = document.querySelector(`#${id} .char-body`);
+          if (body) body.classList.add('lean-forward-center');
+        });
+      } else if (speakerType === 'devil') {
+        certIds.forEach(id => {
+          const body = document.querySelector(`#${id} .char-body`);
+          if (body) body.classList.add('lean-forward-left');
+        });
+      }
+    }
+
+    const script = [
+      {
+        speaker: "Mikuláš",
+        type: "nikolas",
+        text: "Dobrý večer! Mikuláš, Anděl, and Čert are here for your official December 5th inspection. Have you been good this year?"
+      },
+      {
+        speaker: "Čert",
+        type: "devil",
+        sfx: "chains",
+        text: "*Rattles chains & grins* Hold on, Mikuláš—I checked the Kniha hříchů! She's definitely been naughty. I even brought my burlap sack just in case!"
+      },
+      {
+        speaker: "Mikuláš",
+        type: "nikolas",
+        text: "*Chuckles and shakes his head* Nah, look closer at the notes, Čert. She's only naughty in bed—otherwise she's been good!"
+      },
+      {
+        speaker: "Anděl",
+        type: "angel",
+        text: "*Smiles softly and adjusts her halo* Aww, come on Čert—you heard Mikuláš! Being a little naughty in bed doesn't erase being sweet the rest of the year."
+      },
+      {
+        speaker: "Čert",
+        type: "devil",
+        text: "*Pauses, smirks, and shrugs* ...Okay, fair enough. I can't argue with that."
+      },
+      {
+        speaker: "Čert",
+        type: "devil",
+        sfx: "chains",
+        text: "*Taps his heavy Kniha hříchů* Still, tradition is tradition on the 5th of December! Before I put my burlap sack away, do you have a Czech básnička or písnička for Mikuláš?"
+      },
+      {
+        speaker: "Mikuláš",
+        type: "nikolas",
+        isBasnickaStep: true,
+        text: "*Smiles warmly, leaning on his golden staff* Go on then—would you like to recite a little básnička, or shall we let you off with your sweetest smile?"
+      }
+    ];
+
+    const handoffScript = [
+      {
+        speaker: "Mikuláš",
+        type: "nikolas",
+        text: "Here you go then—your gift is officially yours. May the rest of your winter and the year ahead treat you wonderfully."
+      },
+      {
+        speaker: "Čert",
+        type: "devil",
+        sfx: "chains",
+        text: "*Grins and tips his horn* Stay out of trouble—or at least keep it fun. Měj se krásně a veselého Mikuláše!"
+      },
+      {
+        speaker: "Anděl, Mikuláš & Čert",
+        type: "both",
+        text: "Na shledanou! Have a wonderful evening—and hopefully by next December 5th, you'll be celebrating right next to your gf!"
+      }
+    ];
+
+    let currentStep = 0;
+    let handoffStep = 0;
+    let chosenGift = 'sweet';
+    let typewriterTimer = null;
+
+    function typeTextEffect(element, fullText) {
+      if (typewriterTimer) clearInterval(typewriterTimer);
+      element.textContent = '';
+      let i = 0;
+      typewriterTimer = setInterval(() => {
+        element.textContent += fullText.charAt(i);
+        i++;
+        if (i >= fullText.length) {
+          clearInterval(typewriterTimer);
+          typewriterTimer = null;
+          setCharacterSpeakingState(null);
+        }
+      }, 18);
+    }
+
+    function showScene(id) {
+      document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function ringDoorbellOnly() {
+      playDoorbellSFX();
+      startCzechBackgroundMusic();
+    }
+
+    function openDoor() {
+      playDoorbellSFX();
+      startCzechBackgroundMusic();
+
+      setTimeout(() => {
+        playDoorOpenSFX();
+      }, 280);
+
+      const door = document.getElementById('doorLeaf');
+      door.classList.add('swing-open');
+
+      setTimeout(() => {
+        currentStep = 0;
+        renderDialogue();
+        showScene('scene-convo');
+      }, 820);
+    }
+
+    function getBoxAndTagClasses(type) {
+      if (type === 'devil') return { box: 'speech-box devil-turn', tag: 'speaker-tag tag-devil' };
+      if (type === 'angel') return { box: 'speech-box angel-turn', tag: 'speaker-tag tag-angel' };
+      if (type === 'both') return { box: 'speech-box both-turn', tag: 'speaker-tag tag-both' };
+      return { box: 'speech-box nikolas-turn', tag: 'speaker-tag tag-nikolas' };
+    }
+
+    function renderDialogue() {
+      const item = script[currentStep];
+      const box = document.getElementById('speechBox');
+      const tag = document.getElementById('speakerTag');
+      const textEl = document.getElementById('dialogueText');
+      const btn = document.getElementById('nextConvoBtn');
+      const dots = document.getElementById('stepDots');
+      const basnickaBox = document.getElementById('basnickaChoices');
+
+      const classes = getBoxAndTagClasses(item.type);
+      box.className = classes.box;
+      tag.className = classes.tag;
+      tag.textContent = item.speaker;
+
+      setCharacterSpeakingState(item.type);
+      typeTextEffect(textEl, item.text);
+
+      dots.innerHTML = script.map((_, idx) =>
+        `<span class="dot ${idx === currentStep ? 'active' : ''}"></span>`
+      ).join('');
+
+      if (item.sfx === 'chains') {
+        playChainRattleSFX();
+      }
+
+      if (item.isBasnickaStep) {
+        basnickaBox.style.display = 'grid';
+        btn.style.display = 'none';
+      } else {
+        basnickaBox.style.display = 'none';
+        btn.style.display = 'inline-flex';
+        btn.textContent = currentStep < script.length - 1 ? "Next →" : "Choose Your Treat 🎁";
+      }
+    }
+
+    function chooseBasnicka(choice) {
+      const basnickaBox = document.getElementById('basnickaChoices');
+      const btn = document.getElementById('nextConvoBtn');
+      const box = document.getElementById('speechBox');
+      const tag = document.getElementById('speakerTag');
+      const textEl = document.getElementById('dialogueText');
+
+      basnickaBox.style.display = 'none';
+      btn.style.display = 'inline-flex';
+      btn.textContent = "Choose Your Treat 🎁";
+
+      if (choice === 'poem') {
+        playSparkleChimeSFX();
+        const classes = getBoxAndTagClasses('nikolas');
+        box.className = classes.box;
+        tag.className = classes.tag;
+        tag.textContent = 'Mikuláš';
+        const reply = "\"Mikuláš ztratil plášť, Mikuláška sukni...\" *Claps warmly* Bravo! Aren't you a šikulka! A true Czech classic—your girlfriend would be proud. Now, step up for your treat!";
+        setCharacterSpeakingState('nikolas');
+        typeTextEffect(textEl, reply);
+      } else {
+        playChainRattleSFX();
+        const classes = getBoxAndTagClasses('devil');
+        box.className = classes.box;
+        tag.className = classes.tag;
+        tag.textContent = 'Čert';
+        const reply = "*Laughs and rolls his eyes* Honestly, your girlfriend already bribed us to go easy on you anyway! Fine, no poem needed—go pick your treat!";
+        setCharacterSpeakingState('devil');
+        typeTextEffect(textEl, reply);
+      }
+    }
+
+    function advanceDialogue() {
+      if (currentStep < script.length - 1) {
+        currentStep++;
+        renderDialogue();
+      } else {
+        setCharacterSpeakingState(null);
+        showScene('scene-gift');
+      }
+    }
+
+    function selectGift(choice) {
+      chosenGift = choice;
+      document.getElementById('gift-sweet').classList.toggle('selected', choice === 'sweet');
+      document.getElementById('gift-naughty').classList.toggle('selected', choice === 'naughty');
+
+      const box = document.getElementById('giftReactionBox');
+      const tag = document.getElementById('giftSpeakerTag');
+      const textEl = document.getElementById('giftReactionText');
+      box.style.display = 'block';
+
+      if (choice === 'sweet') {
+        playSparkleChimeSFX();
+        const classes = getBoxAndTagClasses('angel');
+        box.className = classes.box;
+        tag.className = classes.tag;
+        tag.textContent = 'Anděl';
+        const reaction = "Ah.. the classic Czech sweet basket—perník, chocolates, and mandarins! I hope you enjoy every bite.";
+        typeTextEffect(textEl, reaction);
+      } else {
+        playChainRattleSFX();
+        const classes = getBoxAndTagClasses('devil');
+        box.className = classes.box;
+        tag.className = classes.tag;
+        tag.textContent = 'Čert';
+        const reaction = "Ooh, embracing the uhlí and brambora! Respect. Here—I'm still sneaking some chocolate in there for you anyway. If not, the real devil (your gf) is gonna kill me.";
+        typeTextEffect(textEl, reaction);
+      }
+
+      document.getElementById('afterGiftBtn').style.display = 'inline-flex';
+    }
+
+    function goToHandoff() {
+      handoffStep = 0;
+      const icon = document.getElementById('handoffGiftIcon');
+      const summary = document.getElementById('handoffSummary');
+
+      if (chosenGift === 'sweet') {
+        icon.textContent = '🍪🍊🍫';
+        summary.textContent = "Anděl hands you Anděl's Good-Girl Basket (perník, chocolates & mandarins) alongside Mikuláš & Čert.";
+      } else {
+        icon.textContent = '🪨🥔🍫';
+        summary.textContent = 'Čert hands you the "Naughty" Sack (uhlí, brambora & bonus chocolate) alongside Mikuláš & Anděl.';
+      }
+
+      renderHandoff();
+      showScene('scene-handoff');
+    }
+
+    function renderHandoff() {
+      const item = handoffScript[handoffStep];
+      const box = document.getElementById('handoffBox');
+      const tag = document.getElementById('handoffSpeaker');
+      const textEl = document.getElementById('handoffText');
+      const btn = document.getElementById('nextHandoffBtn');
+      const dots = document.getElementById('handoffDots');
+
+      const classes = getBoxAndTagClasses(item.type);
+      box.className = classes.box;
+      tag.className = classes.tag;
+      tag.textContent = item.speaker;
+      setCharacterSpeakingState(item.type);
+      typeTextEffect(textEl, item.text);
+
+      dots.innerHTML = handoffScript.map((_, idx) =>
+        `<span class="dot ${idx === handoffStep ? 'active' : ''}"></span>`
+      ).join('');
+
+      btn.textContent = handoffStep < handoffScript.length - 1 ? "Next →" : "Say Goodbye 👋";
+
+      if (item.sfx === 'chains') playChainRattleSFX();
+    }
+
+    function advanceHandoff() {
+      if (handoffStep < handoffScript.length - 1) {
+        handoffStep++;
+        renderHandoff();
+      } else {
+        setCharacterSpeakingState(null);
+        showScene('scene-envelope');
+      }
+    }
+
+    function openEnvelope() {
+      playSparkleChimeSFX();
+      switchBackgroundTrack('romantic');
+
+      const env = document.getElementById('envelope');
+      env.classList.add('open');
+      setTimeout(() => {
+        showScene('scene-card');
+      }, 650);
+    }
+
+    function restartCard() {
+      setCharacterSpeakingState(null);
+      switchBackgroundTrack('carols');
+      document.getElementById('doorLeaf').classList.remove('swing-open');
+      document.getElementById('envelope').classList.remove('open');
+      document.getElementById('giftReactionBox').style.display = 'none';
+      document.getElementById('afterGiftBtn').style.display = 'none';
+      document.getElementById('gift-sweet').classList.remove('selected');
+      document.getElementById('gift-naughty').classList.remove('selected');
+      showScene('scene-door');
+    }
+  </script>
+</body>
+</html>
